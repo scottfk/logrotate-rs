@@ -74,8 +74,8 @@ have:
 ```sh
 # package.accept_keywords: it's a live ebuild
 =app-admin/logrotate-3.22.0_p9999 **
-# package.mask: logrotate-rs ports exactly 3.22.0, so nothing newer may replace it
->app-admin/logrotate-3.22.0_p9999
+# package.mask: only logrotate-rs's ebuild; Gentoo's C releases never replace it
+app-admin/logrotate::gentoo
 ```
 
 ## Before switching: a binary package of the C logrotate
@@ -104,6 +104,7 @@ formats.
 ## Going back
 
 ```sh
+rm /etc/portage/package.mask/logrotate                 # let Gentoo's C release in again
 emerge -1 --usepkgonly =app-admin/logrotate-3.22.0-r1   # or without --usepkgonly, to build it
 ```
 

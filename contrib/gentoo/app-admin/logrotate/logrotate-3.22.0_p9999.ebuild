@@ -1,13 +1,15 @@
 # Copyright 1999-2026 Gentoo Authors
 # Distributed under the terms of the GNU General Public License v2
 # 20261115 - Created by Claude (claude.ai, Anthropic) - scottfk
+# 20261208 - Pin by masking app-admin/logrotate::gentoo instead of a version - Claude - scottfk
 
 # logrotate 3.22.0 with the program from logrotate-rs (a strict-compatibility
 # Rust port, built live from git).  Upstream's release, configured exactly
 # as app-admin/logrotate-3.22.0-r1 does it, supplies the man page, the cron
 # script and the systemd units; logrotate.conf and the tmpfiles entry are
-# Gentoo's.  Pin the release with a package.mask of
-# >app-admin/logrotate-3.22.0_p9999: logrotate-rs ports exactly 3.22.0.
+# Gentoo's.  logrotate-rs ports exactly 3.22.0; keep Gentoo's builds out
+# with a package.mask of app-admin/logrotate::gentoo (remove it to go back
+# to C).
 
 EAPI=8
 
@@ -122,5 +124,6 @@ pkg_postinst() {
 
 	elog "logrotate is now logrotate-rs's (${EROOT}/usr/bin/logrotate)."
 	elog "Its known differences from C are in ${EROOT}/usr/share/doc/${PF}/logrotate-rs/QUIRKS.md*."
-	elog "To go back, emerge the C release: emerge -1 =app-admin/logrotate-${LOGROTATE_PV}-r1"
+	elog "To go back, remove any package.mask of app-admin/logrotate::gentoo and"
+	elog "emerge the C release: emerge -1 =app-admin/logrotate-${LOGROTATE_PV}-r1"
 }
