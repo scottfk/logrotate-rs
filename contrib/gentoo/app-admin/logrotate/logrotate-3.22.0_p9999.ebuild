@@ -2,6 +2,7 @@
 # Distributed under the terms of the GNU General Public License v2
 # 20261115 - Created by Claude (claude.ai, Anthropic) - scottfk
 # 20261208 - Pin by masking app-admin/logrotate::gentoo instead of a version - Claude - scottfk
+# 20261211 - Factor the release tarball URL into LOGROTATE_URI (line length) - Claude - scottfk
 
 # logrotate 3.22.0 with the program from logrotate-rs (a strict-compatibility
 # Rust port, built live from git).  Upstream's release, configured exactly
@@ -24,9 +25,10 @@ inherit cargo git-r3 systemd tmpfiles verify-sig
 DESCRIPTION="Rotates, compresses, and mails system logs (logrotate-rs program)"
 HOMEPAGE="https://github.com/scottfk/logrotate-rs https://github.com/logrotate/logrotate"
 EGIT_REPO_URI="https://github.com/scottfk/logrotate-rs.git"
+LOGROTATE_URI="https://github.com/logrotate/logrotate/releases/download/${LOGROTATE_PV}/logrotate-${LOGROTATE_PV}.tar.xz"
 SRC_URI="
-	https://github.com/logrotate/logrotate/releases/download/${LOGROTATE_PV}/logrotate-${LOGROTATE_PV}.tar.xz
-	verify-sig? ( https://github.com/logrotate/logrotate/releases/download/${LOGROTATE_PV}/logrotate-${LOGROTATE_PV}.tar.xz.asc )
+	${LOGROTATE_URI}
+	verify-sig? ( ${LOGROTATE_URI}.asc )
 	${CARGO_CRATE_URIS}
 "
 # cargo builds in ${S}: the logrotate-rs checkout.
